@@ -1,0 +1,852 @@
+/* =========================================================
+   MECHANIC DASHBOARD
+   Clean Navy + Orange theme matching the Home page
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(255, 114, 0, 0.07), transparent 25%),
+        radial-gradient(circle at 15% 85%, rgba(25, 55, 95, 0.05), transparent 25%),
+        #ffffff;
+    color: #18365f;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background: rgba(255, 255, 255, 0.96);
+    border-right: 1px solid #e7ebf0;
+    padding: 30px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    color: #18365f;
+}
+
+.sidebar-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Profile */
+
+.sidebar .user-profile {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.user-profile h2 {
+    padding: 0;
+    margin: 0;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #18365f;
+
+    border-bottom: 1px solid #e8edf2;
+}
+
+.user-profile strong {
+    color: #ff7200;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SIDEBAR BUTTONS
+========================================================= */
+
+.sidebar .navigation {
+    margin-top: 12px;
+}
+
+.sidebar .navigation button {
+    width: 100%;
+    height: 48px;
+
+    margin: 0 0 12px;
+    padding: 0 12px;
+
+    background: #ffffff;
+    color: #18365f;
+
+    border: 1px solid #dfe6ee;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.sidebar .navigation button:hover {
+    color: #ff7200;
+    border-color: #ff7200;
+    background: #fffaf6;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(255, 114, 0, 0.10);
+}
+
+
+/* =========================================================
+   SOCIAL MEDIA
+========================================================= */
+
+.sidebar .social-media {
+    margin-top: auto;
+    padding-top: 30px;
+    text-align: center;
+}
+
+.sidebar .social-media h3 {
+    margin: 0 0 12px;
+
+    color: #18365f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar .social-media ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sidebar .social-media ul li {
+    margin: 0;
+}
+
+.sidebar .social-media .social-icon {
+    width: 34px;
+    height: 34px;
+
+    padding: 8px;
+
+    border-radius: 50%;
+    background: #f5f7fa;
+
+    transition: all 0.25s ease;
+}
+
+.sidebar .social-media .social-icon:hover {
+    background: #fff1e6;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+
+    padding: 42px 58px;
+
+    background:
+        radial-gradient(
+            circle at 90% 8%,
+            rgba(255, 114, 0, 0.08),
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(28, 57, 94, 0.05),
+            transparent 25%
+        ),
+        #ffffff;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.dashboard-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 0 25px;
+    margin-bottom: 36px;
+
+    border-bottom: 1px solid #e6ebf0;
+}
+
+
+/* IMPORTANT:
+   Keeps heading on ONE line
+*/
+
+.dashboard-header h1 {
+    position: relative;
+
+    margin: 0;
+    padding-bottom: 10px;
+
+    font-size: 34px;
+    line-height: 1.15;
+
+    font-weight: 750;
+    letter-spacing: -0.7px;
+
+    color: #18365f;
+
+    white-space: nowrap;
+}
+
+
+/* Small orange underline */
+
+.dashboard-header h1::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 48px;
+    height: 4px;
+
+    border-radius: 5px;
+    background: #ff7200;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.mechanic-home {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 7px;
+}
+
+.toggle-button {
+    width: 138px;
+    height: 44px;
+
+    border: none;
+    border-radius: 22px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+
+    transition: all 0.25s ease;
+}
+
+.toggle-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(0, 0, 0, 0.14);
+}
+
+.mechanic-home p {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #526b88;
+}
+
+
+/* =========================================================
+   DASHBOARD CONTAINER
+========================================================= */
+
+.dashboard-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    padding: 0;
+}
+
+
+/* Grid */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(250px, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1050px;
+}
+
+
+/* =========================================================
+   REQUEST CARD
+========================================================= */
+
+.dashboard-item {
+    position: relative;
+
+    width: 100%;
+    max-width: 340px;
+    min-height: 185px;
+
+    padding: 27px 25px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border: 1px solid #e1e7ee;
+    border-left: 4px solid #ff7200;
+
+    border-radius: 14px;
+
+    box-shadow: 0 12px 30px rgba(25, 55, 95, 0.08);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.dashboard-item:hover {
+    transform: translateY(-4px);
+
+    border-color: #ffd3b0;
+    border-left-color: #ff7200;
+
+    box-shadow: 0 17px 35px rgba(25, 55, 95, 0.12);
+}
+
+
+.dashboard-item h3 {
+    margin: 0 0 18px;
+
+    font-size: 21px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #18365f;
+}
+
+
+/* =========================================================
+   NEW REQUEST NOTIFICATION
+========================================================= */
+
+.notification-banner {
+    width: 100%;
+
+    margin-bottom: 14px;
+
+    padding: 10px 13px;
+
+    background: #fff7ed;
+
+    border: 1px solid #ffdcbf;
+    border-left: 3px solid #ff7200;
+
+    border-radius: 8px;
+}
+
+.notification-banner p {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #9a4b0a;
+}
+
+
+/* Request count */
+
+.dashboard-item > p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #18365f;
+}
+
+
+/* Notification dot */
+
+.red-dot {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    margin-right: 9px;
+
+    background-color: #ff6b6b;
+
+    border-radius: 50%;
+
+    animation: blink 1.2s infinite;
+}
+
+.red-dot.stopped {
+    animation: none;
+    background-color: transparent;
+}
+
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   EDIT PROFILE
+========================================================= */
+
+.edittt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edittt label {
+    color: #18365f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edittt input {
+    width: 100%;
+
+    padding: 9px 11px;
+
+    color: #18365f;
+    background: #ffffff;
+
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    outline: none;
+}
+
+.edittt input:focus {
+    border-color: #ff7200;
+    box-shadow: 0 0 0 3px rgba(255, 114, 0, 0.08);
+}
+
+.edittt button {
+    height: 40px;
+
+    margin-top: 7px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff7200;
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.edittt button:hover {
+    background: #e96500;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(12, 30, 52, 0.45);
+
+    backdrop-filter: blur(4px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+
+.modal-content {
+    position: relative;
+
+    width: 92%;
+    max-width: 560px;
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e8ee;
+    border-top: 4px solid #ff7200;
+
+    border-radius: 16px;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+}
+
+
+.modal-content h2 {
+    margin: 0 0 18px;
+
+    color: #18365f;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* Close */
+
+.close-modal {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f7fa;
+
+    border: none;
+    border-radius: 50%;
+
+    color: #18365f;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background: #fff1e6;
+    color: #ff7200;
+}
+
+
+/* =========================================================
+   REQUEST LIST
+========================================================= */
+
+.request-list-container {
+    max-height: 280px;
+
+    overflow-y: auto;
+
+    margin-bottom: 18px;
+}
+
+.request-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.modal-content ul li {
+    list-style: none;
+
+    margin: 10px 0;
+
+    padding: 14px 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e8ee;
+    border-left: 3px solid #ff7200;
+
+    border-radius: 9px;
+
+    box-shadow: 0 4px 12px rgba(25, 55, 95, 0.05);
+
+    transition: all 0.2s ease;
+}
+
+.modal-content ul li:hover {
+    background: #fffaf6;
+
+    border-color: #ffd5b5;
+    border-left-color: #ff7200;
+
+    transform: translateX(2px);
+}
+
+.request-list p {
+    margin: 5px 0;
+
+    color: #18365f;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   REQUEST DETAILS
+========================================================= */
+
+.request-details {
+    margin-top: 18px;
+
+    padding: 20px;
+
+    background: #fffaf6;
+
+    border: 1px solid #ffe0c8;
+    border-left: 4px solid #ff7200;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 20px rgba(25, 55, 95, 0.07);
+}
+
+.request-details h2 {
+    margin-bottom: 14px;
+
+    color: #18365f;
+
+    font-size: 20px;
+}
+
+.request-details p {
+    margin: 9px 0;
+
+    color: #314b6b;
+
+    font-size: 14px;
+}
+
+.request-details strong {
+    color: #18365f;
+}
+
+
+/* =========================================================
+   REQUEST BUTTONS
+========================================================= */
+
+.request-details button {
+    min-height: 40px;
+
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.request-details button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Existing approve/reject classes */
+
+.b {
+    transition: all 0.2s ease;
+}
+
+.b:hover {
+    background: #079c07 !important;
+}
+
+.t {
+    transition: all 0.2s ease;
+}
+
+.t:hover {
+    background: #d00000 !important;
+}
+
+
+/* =========================================================
+   OLD / UNUSED POPUP
+========================================================= */
+
+.popup {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border: 1px solid #e1e7ee;
+    border-top: 4px solid #ff7200;
+
+    border-radius: 12px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+}
+
+.popup h3 {
+    margin-top: 0;
+    color: #18365f;
+}
+
+.popup button {
+    margin-right: 8px;
+
+    padding: 9px 16px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #ff7200;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 25px 18px;
+    }
+
+    .dashboard-main {
+        padding: 35px 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 30px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-item {
+        max-width: 400px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+    .sidebar .social-media {
+        margin-top: 15px;
+    }
+
+    .dashboard-main {
+        padding: 28px 20px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+        white-space: normal;
+    }
+
+    .toggle-button {
+        width: 120px;
+        height: 40px;
+        font-size: 13px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
