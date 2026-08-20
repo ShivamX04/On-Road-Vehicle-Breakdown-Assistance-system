@@ -71,22 +71,24 @@ Socket.IO provides real-time communication between customers and mechanics.
 On_Road_Vehicle_Breakdown_Assisstance-main/
 │
 ├── backend/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   └── server.js
+│   ├── .gitignore
+│   ├── index.js
+│   ├── package.json
+│   └── package-lock.json
 │
 ├── frontend/
 │   ├── public/
-│   └── src/
-│       ├── Components/
-│       ├── Assests/
-│       │   ├── css/
-│       │   └── images/
-│       ├── api.js
-│       ├── socket.js
-│       ├── index.css
-│       └── index.js
+│   ├── src/
+│   │   ├── Assests/
+│   │   │   ├── css/
+│   │   │   └── images/
+│   │   ├── Components/
+│   │   ├── api.js
+│   │   ├── socket.js
+│   │   ├── index.css
+│   │   └── index.js
+│   ├── package.json
+│   └── package-lock.json
 │
 ├── package-lock.json
 └── README.md
