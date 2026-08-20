@@ -17,8 +17,16 @@ console.log(process.env.MONGOURL);
 const app = express();
 const port = process.env.PORT || 2000;
 const http = require('http');
+
 const server = http.createServer(app);
-const io = socketIO(server);
+
+const io = socketIO(server, {
+    cors: {
+        origin: "*",
+        methods: ["GET", "POST", "PUT", "DELETE"],
+    },
+    transports: ["websocket", "polling"],
+});
 
 io.on("connection", (socket) => {
 
