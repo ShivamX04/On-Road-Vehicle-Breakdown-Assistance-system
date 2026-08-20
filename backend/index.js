@@ -287,7 +287,7 @@ app.post('/service-request', jwtMiddleware, async (req, res) => {
 
     // Get the logged-in customer's ID from JWT
     const userId = req.user.id;
-m
+
       if (
         latitude === undefined ||
         longitude === undefined ||
