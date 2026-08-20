@@ -779,10 +779,14 @@ console.log("Loading /user-info route");
             userType: user.userType
         });
 
-    } catch (err) {
-        console.error(err);
-        res.status(500).send({ message: "Server error" });
-    }
+    }  catch (err) {
+    console.error("USER INFO ERROR:", err);
+
+    res.status(500).send({
+        message: "Server error",
+        error: err.message
+    });
+}
 });
 
 app.get('/mechanic/requests', jwtMiddleware, async (req, res) => {
