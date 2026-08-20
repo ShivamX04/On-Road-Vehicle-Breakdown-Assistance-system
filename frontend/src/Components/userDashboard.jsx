@@ -13,7 +13,6 @@ const Dashboard = () => {
   const [userInfo, setUserInfo] = useState({});
   const [bookingHistory, setBookingHistory] = useState([]);
   const [selectedBooking, setSelectedBooking] = useState(null);
-  const [mechanic, setMechanic] = useState(null);
 
   const [isEditing, setIsEditing] = useState(false);
 
@@ -79,11 +78,6 @@ const Dashboard = () => {
 
       socket.on("requestApproved", (data) => {
         console.log("Notification received:", data);
-
-        setMechanic({
-          name: data.mechanicName,
-          phone: data.mechanicPhone,
-        });
 
         alert(
           `✅ ${data.message}
@@ -172,60 +166,6 @@ Phone: ${data.mechanicPhone}`
           error
         );
       });
-  };
-
-  /* =========================================
-     DELETE PROFILE
-  ========================================= */
-
-  const handleDelete = () => {
-    const userId = userInfo._id;
-
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete your profile? This action cannot be undone."
-    );
-
-    if (!confirmDelete) return;
-
-    api
-      .delete(`/delete-profile/${userId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem(
-            "token"
-          )}`,
-        },
-      })
-      .then(() => {
-        alert(
-          "Your profile has been deleted successfully."
-        );
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("userId");
-
-        navigate("/register");
-      })
-      .catch((error) => {
-        console.error(
-          "Error deleting profile:",
-          error
-        );
-
-        alert(
-          "There was an error deleting your profile."
-        );
-      });
-  };
-
-  /* =========================================
-     LOGOUT
-  ========================================= */
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-
-    navigate("/login");
   };
 
   /* =========================================
